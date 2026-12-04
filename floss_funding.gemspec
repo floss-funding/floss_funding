@@ -29,7 +29,7 @@ Gem::Specification.new do |spec|
 
   spec.summary = "🪥 Help overlooked open source projects by funding them."
   spec.description = "🪥 Help overlooked open source projects - the ones at the bottom of the stack, and the dev dependencies - by funding them."
-  spec.homepage = "https://github.com/galtzo-floss/floss_funding"
+  spec.homepage = "https://github.com/floss-funding/floss_funding"
   spec.licenses = ["MIT"]
   spec.required_ruby_version = ">= 1.9.2" # rubocop:disable Gemspec/RequiredRubyVersion
 
@@ -136,7 +136,7 @@ Gem::Specification.new do |spec|
   #       and preferably a modular one (see gemfiles/modular/*.gemfile).
 
   # Dev, Test, & Release Tasks
-  spec.add_development_dependency("kettle-dev", "~> 3.1", ">= 3.1.33")             # ruby >= 2.4
+  spec.add_development_dependency("kettle-dev", "~> 3.1", ">= 3.1.39")             # ruby >= 2.4
 
   # Security
   spec.add_development_dependency("bundler-audit", "~> 0.9.3")                      # ruby >= 2.0.0
@@ -151,7 +151,7 @@ Gem::Specification.new do |spec|
   # Loads version files in anonymous namespaces for coverage without constant redefinition warnings.
   spec.add_development_dependency("anonymous_loader", "~> 0.1", ">= 0.1.5")         # ruby >= 2.2.0
   spec.add_development_dependency("appraisal2", "~> 3.2", ">= 3.2.6")               # ruby >= 1.8.7, for testing against multiple versions of dependencies
-  spec.add_development_dependency("kettle-test", "~> 2.0", ">= 2.0.30")            # ruby >= 2.4
+  spec.add_development_dependency("kettle-test", "~> 2.0", ">= 2.0.31")            # ruby >= 2.4
   spec.add_development_dependency("turbo_tests2", "~> 4.0", ">= 4.0.2")           # ruby >= 2.4.0, default kettle-test runner
 
   # Releasing

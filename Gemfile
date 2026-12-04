@@ -18,16 +18,16 @@ git_source(:gitlab) { |repo_name| "https://gitlab.com/#{repo_name}" }
 # Include dependencies from floss_funding.gemspec
 gemspec
 
-gem "kettle-family", "~> 1.3", ">= 1.3.52"
+gem "kettle-family", "~> 1.3", ">= 1.3.61"
 
 # Local workspace dependency wiring for *_local.gemfile overrides
-gem "nomono", "~> 1.1", ">= 1.1.19", require: false # ruby >= 3.2.0
+gem "nomono", "~> 1.1", ">= 1.1.21", require: false # ruby >= 3.2.0
 
-# Direct sibling dependencies (env-switched via GALTZO_FLOSS_DEV)
+# Direct sibling dependencies (env-switched via FLOSS_FUNDING_DEV)
 direct_sibling_gems = [
   "month-serializer"
 ]
-direct_sibling_dev = ENV.fetch("GALTZO_FLOSS_DEV", "")
+direct_sibling_dev = ENV.fetch("FLOSS_FUNDING_DEV", "")
 direct_sibling_local =
   !direct_sibling_dev.empty? && !["false", "0", "no", "off"].include?(direct_sibling_dev.downcase)
 direct_sibling_templating = ENV.fetch("K_JEM_TEMPLATING", "false").casecmp("true").zero?
@@ -35,15 +35,20 @@ direct_sibling_templating = ENV.fetch("K_JEM_TEMPLATING", "false").casecmp("true
 if direct_sibling_gems.any? &&
     (direct_sibling_local ||
       ENV.fetch("K_JEM_TEMPLATING", "false").casecmp("true").zero?)
-  direct_sibling_dev_was_set = ENV.key?("GALTZO_FLOSS_DEV")
-  direct_sibling_dev_original = ENV.fetch("GALTZO_FLOSS_DEV", nil)
+  direct_sibling_dev_was_set = ENV.key?("FLOSS_FUNDING_DEV")
+  direct_sibling_dev_original = ENV.fetch("FLOSS_FUNDING_DEV", nil)
   # Bootstrapping nomono here cannot rely on a plain `gem "nomono", ...` line.
   # Bundler records that dependency during Gemfile evaluation, but it does not
   # activate that exact version before the immediate `require "nomono/bundler"`.
-  nomono_activation_requirements = ["~> 1.1", ">= 1.1.19"]
+  nomono_activation_requirements = ["~> 1.1", ">= 1.1.21"]
   nomono_requirement = Gem::Requirement.new(nomono_activation_requirements)
   nomono_already_activated = Gem.loaded_specs["nomono"]
-  nomono_lockfile = File.expand_path("Gemfile.lock", __dir__)
+  nomono_eval_gemfile = Array(instance_variable_get(:@gemfiles)).first
+  nomono_lockfile = if nomono_eval_gemfile
+    "#{File.expand_path(nomono_eval_gemfile.to_s)}.lock"
+  else
+    File.expand_path("Gemfile.lock", __dir__)
+  end
   nomono_locked_spec = nil
   if File.file?(nomono_lockfile)
     require "bundler"
@@ -61,6 +66,11 @@ if direct_sibling_gems.any? &&
   if nomono_local_loader && File.file?("#{nomono_local_loader}.rb")
     require nomono_local_loader
   else
+    nomono_specs = Gem::Specification.find_all_by_name("nomono")
+    if nomono_specs.none? { |spec| nomono_requirement.satisfied_by?(spec.version) }
+      nomono_fallback_paths = [ENV.fetch("GEM_HOME", nil), Gem.default_dir].compact.reject(&:empty?) - Gem.path
+      Gem.use_paths(Gem.dir, Gem.path + nomono_fallback_paths) unless nomono_fallback_paths.empty?
+    end
     if !nomono_already_activated || !nomono_requirement.satisfied_by?(nomono_already_activated.version)
       nomono_locked_installed = nomono_locked_spec &&
         Gem::Specification.find_all_by_name("nomono").any? { |spec| spec.version == nomono_locked_spec.version }
@@ -73,21 +83,22 @@ if direct_sibling_gems.any? &&
     require "nomono/bundler"
   end
   begin
-    ENV["GALTZO_FLOSS_DEV"] = File.expand_path("..", __dir__) if direct_sibling_templating && !direct_sibling_local
+    ENV["FLOSS_FUNDING_DEV"] = File.expand_path("..", __dir__) if direct_sibling_templating && !direct_sibling_local
 
     eval_nomono_gems(
       gems: direct_sibling_gems,
       requirements: {"month-serializer" => ["~> 1.0", ">= 1.0.1"]},
-      prefix: "GALTZO_FLOSS",
-      path_env: "GALTZO_FLOSS_DEV",
-      root: ["src", "my", "galtzo-floss"]
+      prefix: "FLOSS_FUNDING",
+      path_env: "FLOSS_FUNDING_DEV",
+      root: ["src", "my", "floss-funding"],
+      relative_paths: true
     )
   ensure
     if direct_sibling_templating && !direct_sibling_local
       if direct_sibling_dev_was_set
-        ENV["GALTZO_FLOSS_DEV"] = direct_sibling_dev_original
+        ENV["FLOSS_FUNDING_DEV"] = direct_sibling_dev_original
       else
-        ENV.delete("GALTZO_FLOSS_DEV")
+        ENV.delete("FLOSS_FUNDING_DEV")
       end
     end
   end
@@ -125,6 +136,9 @@ eval_gemfile "gemfiles/modular/changelog.gemfile"
 
 # Optional
 eval_gemfile "gemfiles/modular/optional.gemfile"
+
+# Performance regression guards (Duel requires Ruby 3.4 or later)
+eval_gemfile "gemfiles/modular/duel.gemfile"
 
 ### Std Lib Extracted Gems
 eval_gemfile "gemfiles/modular/x_std_libs.gemfile"

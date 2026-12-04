@@ -12,17 +12,8 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        148,
-        159
-      ]
-    }
-  ],
-  "- ruby: \"ruby\"\nappraisal: \"current\"": [
-    {
-      "file": ".github/workflows/current.yml",
-      "lines": [
-        41,
-        47
+        166,
+        177
       ]
     }
   ],
@@ -39,8 +30,8 @@
     {
       "file": ".rubocop.yml",
       "lines": [
-        32,
-        40
+        37,
+        45
       ]
     }
   ],
@@ -67,8 +58,8 @@
     {
       "file": "Rakefile",
       "lines": [
-        578,
-        605
+        592,
+        619
       ]
     }
   ],
@@ -76,8 +67,8 @@
     {
       "file": "Rakefile",
       "lines": [
-        426,
-        443
+        440,
+        457
       ]
     }
   ],
@@ -94,17 +85,8 @@
     {
       "file": "Rakefile",
       "lines": [
-        577,
-        604
-      ]
-    }
-  ],
-  "exec_cmd: \"kettle-test\"\nrubygems: latest": [
-    {
-      "file": ".github/workflows/current.yml",
-      "lines": [
-        44,
-        50
+        591,
+        618
       ]
     }
   ],
@@ -112,17 +94,17 @@
     {
       "file": "Rakefile",
       "lines": [
-        427,
-        444
+        441,
+        458
       ]
     }
   ],
   "out != \"\" { print > out }\n' \"$bundle\"": [
     {
-      "file": ".github/workflows/current.yml",
+      "file": ".github/workflows/platforms.yml",
       "lines": [
-        95,
-        124
+        91,
+        120
       ]
     }
   ],
@@ -130,17 +112,17 @@
     {
       "file": "Rakefile",
       "lines": [
-        569,
-        724
+        583,
+        738
       ]
     }
   ],
   "subject=\"$(openssl x509 -in \"$file\" -noout -subject 2>/dev/null || true)\"\nif [ -n \"$subject\" ] && matches \"$subject\"; then": [
     {
-      "file": ".github/workflows/current.yml",
+      "file": ".github/workflows/platforms.yml",
       "lines": [
-        103,
-        127
+        99,
+        123
       ]
     }
   ]
