@@ -12,7 +12,7 @@ setup do
     "nested" => {
       "support_url" => "https://discord.gg/3qme4XHNKN",
       "description" => "Short clean description",
-      "tags" => %w[ruby funding floss oss]
+      "tags" => ["ruby", "funding", "floss", "oss"]
     }
   }.freeze
   @urls = [
