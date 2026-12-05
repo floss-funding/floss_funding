@@ -8,15 +8,6 @@
       ]
     }
   ],
-  "- 100.00% documented\n### Added": [
-    {
-      "file": "CHANGELOG.md",
-      "lines": [
-        166,
-        177
-      ]
-    }
-  ],
   "// Use 'forwardPorts' to make a list of ports inside the container available locally.\n// \"forwardPorts\": [],": [
     {
       "file": ".devcontainer/devcontainer.json",
